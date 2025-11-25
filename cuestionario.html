@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuestionario de Física</title>
+  <link rel="stylesheet" href="Css/cuestionario.css">
+</head>
+<body>
+  <div id="particles"></div>
+
+  <div class="quiz-container">
+    <h1>⚛️ Cuestionario de Física ⚡</h1>
+    <form id="quizForm">
+      <div id="preguntas"></div>
+      <button type="submit">Finalizar</button>
+      <div class="alerta" id="alerta">⚠️ Debes contestar todas las preguntas antes de finalizar.</div>
+      <div class="resultado" id="resultado"></div>
+    </form>
+  </div>
+
+
+  <div id="nombreModal" class="modal">
+    <div class="modal-content">
+      <h2>🧑‍🎓 Ingresa tu nombre</h2>
+      <input type="text" id="nombreUsuario" placeholder="Escribe tu nombre aquí...">
+      <button id="aceptarNombre">Aceptar</button>
+    </div>
+  </div>
+
+  <script src="Js/cuestionario.js"></script>
+</body>
+</html>

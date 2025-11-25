@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aula Pro — Física Interactiva</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Css/cursos.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <nav class="topnav">
+    <div class="brand">
+      <div class="logo">⚛️</div>
+      <div>
+        <h1>Ponte a Prueba Papu</h1>
+        <div class="muted">Física · Cursos interactivos · Certificados</div>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <div id="navUser" class="nav-user"></div>
+      <button id="btnLogout" class="btn ghost" title="Cerrar sesión" style="display:none;">Cerrar sesión</button>
+    </div>
+  </nav>
+
+  <main>
+   
+    <section id="landing" class="view active">
+      <header class="hero">
+        <h2>Explora los <span>temas</span> de Física</h2>
+        <p>Elige un módulo, regístrate y realiza la prueba para obtener tu certificado en PDF.</p>
+      </header>
+
+      <div class="controls">
+        <input id="searchTopics" class="search" placeholder="Buscar tema..." />
+        <div id="progressSummary" class="progress-summary muted"></div>
+      </div>
+
+      <div id="topicsGrid" class="grid-topics" aria-live="polite"></div>
+    </section>
+
+   
+    <section id="course" class="view">
+      <div class="course-header">
+        <button id="backBtn" class="btn back">← Regresar</button>
+        <div>
+          <h2 id="courseTitle">Título</h2>
+          <div id="courseMeta" class="muted">Descripción</div>
+        </div>
+      </div>
+
+      <div id="courseMessage" class="card message" style="display:none;"></div>
+
+      <div id="registerWrap" class="card register" style="display:none;">
+        <h3>Registro</h3>
+        <form id="registerForm">
+          <input id="userName" type="text" placeholder="Tu nombre completo" required />
+          <input id="userEmail" type="email" placeholder="Tu correo electrónico" required />
+          <div class="form-row">
+            <button type="submit" class="btn primary">Continuar</button>
+            <button type="button" id="cancelRegister" class="btn ghost">Cancelar</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="quizWrap" class="card quiz" style="display:none;">
+        <form id="quizForm">
+          <div id="questionsList"></div>
+          <div class="form-row">
+            <button type="button" id="saveProgress" class="btn ghost">Guardar progreso</button>
+            <button type="submit" class="btn primary">Finalizar y obtener certificado</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+ 
+  <div id="toast" class="toast" aria-live="assertive"></div>
+
+
+  <script src="Js/app.js"></script>
+</body>
+</html>

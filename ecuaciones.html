@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ecuaciones y Despejes - Physics Dokea</title>
+  <link rel="icon" href="imagenes/logo-ecuaciones.png" type="image/png" />
+  <link rel="stylesheet" href="css/ecuaciones.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>📐 Ecuaciones y Despejes — Physics Dokea</h1>
+      <p class="subtitle">Calcula, aprende y practica despejes con aplicaciones reales de física</p>
+    </div>
+  </header>
+
+  <nav class="top-nav">
+    <div class="wrap">
+      <li><a href="Php/index.php">Regresar</a></li>
+      <a href="#despejar" class="nav-link">Despejar</a>
+      <a href="#ejemplos" class="nav-link">Ejemplos</a>
+      <a href="#problemas" class="nav-link">Problemas</a>
+      <a href="#video" class="nav-link">Lección en video</a>
+      <a href="#unidades" class="nav-link">Unidades</a>
+    </div>
+  </nav>
+
+  <main class="wrap main-grid">
+    
+    <section id="despejar" class="card">
+      <h2>Despejar fórmulas (interactivo)</h2>
+      <p class="lead">Elige una fórmula, selecciona la variable que quieres despejar y escribe los valores conocidos. El sistema hará el cálculo y mostrará el desarrollo y la respuesta con la unidad.</p>
+
+      <div class="form-row">
+        <label for="formulaSelect">Fórmula</label>
+        <select id="formulaSelect">
+          <option value="F_ma">F = m · a (segunda ley de Newton)</option>
+          <option value="v_dt">v = d / t (velocidad media)</option>
+          <option value="Ek">E<sub>k</sub> = 1/2 · m · v² (energía cinética)</option>
+          <option value="p_mv">p = m · v (cantidad de movimiento)</option>
+          <option value="W_Fd">W = F · d (trabajo)</option>
+          <option value="Q_mcdt">Q = m · c · ΔT (calor)</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="unknownSelect">Variable a despejar</label>
+        <select id="unknownSelect"></select>
+      </div>
+
+      <div id="inputsContainer" class="inputs-grid"></div>
+
+      <div class="actions">
+        <button id="calcBtn" class="btn primary">Calcular</button>
+        <button id="clearBtn" class="btn ghost">Limpiar</button>
+      </div>
+
+      <div id="resultCard" class="result card quiet">
+        <h3>Resultado</h3>
+        <div id="resultRender">—</div>
+        <pre id="workout" class="workout"></pre>
+      </div>
+    </section>
+
+    
+    <aside class="sidebar">
+      <section id="ejemplos" class="card small">
+        <h3>Ejemplos rápidos</h3>
+        <div class="example">
+          <strong>Ej. 1 — F = m·a</strong>
+          <p>Si m = 2 kg y a = 3 m/s² → \(F = 2\cdot3 = 6\; \text{N}\)</p>
+        </div>
+        <div class="example">
+          <strong>Ej. 2 — E<sub>k</sub> = 1/2 m v²</strong>
+          <p>m = 1.5 kg, v = 4 m/s → \(E_k = 0.5\cdot1.5\cdot4^2 = 12\; \text{J}\)</p>
+        </div>
+        <a class="btn small" href="#problemas">Ir a problemas</a>
+      </section>
+
+      <section id="video" class="card small">
+        <h3>Lección en video</h3>
+        <div class="video-wrap">
+          
+          <iframe width="100%" height="200" src="https://www.youtube.com/embed/2H2kG2Z2Z2M" title="Lección Fotos" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p class="muted">Video corto sobre despejes y ejemplos en física.</p>
+      </section>
+
+      <section id="unidades" class="card small">
+        <h3>Unidades comunes</h3>
+        <ul class="units">
+          <li><b>Masa (m)</b>: kilogramo (kg)</li>
+          <li><b>Longitud (d)</b>: metro (m)</li>
+          <li><b>Tiempo (t)</b>: segundo (s)</li>
+          <li><b>Velocidad (v)</b>: m/s</li>
+          <li><b>Fuerza (F)</b>: newton (N) → \(1\;N = 1\;kg\cdot m/s^2\)</li>
+          <li><b>Energía (E)</b>: joule (J) → \(1\;J = 1\;N\cdot m\)</li>
+        </ul>
+      </section>
+    </aside>
+
+   
+    <section id="problemas" class="card wide">
+      <h2>Problemas interactivos</h2>
+      <p class="lead">Resuelve estos problemas y comprueba tu respuesta. Pulsa "Mostrar solución" cuando quieras ver cómo se hizo.</p>
+
+      <div class="problem">
+        <h4>Problema 1</h4>
+        <p>Un coche de masa 1200 kg acelera de 0 a 20 m/s en 10 s. ¿Cuál es la fuerza neta promedio que actúa sobre el coche?</p>
+        <div class="input-row">
+          <label>Tu respuesta (N): <input type="number" class="ans" data-answer="2400"></label>
+          <button class="btn check">Comprobar</button>
+          <button class="btn ghost reveal">Mostrar solución</button>
+        </div>
+        <div class="solution">Solución: aceleración a = Δv/Δt = 20/10 = 2 m/s². F = m·a = 1200·2 = 2400 N.</div>
+      </div>
+
+      <div class="problem">
+        <h4>Problema 2</h4>
+        <p>Una pelota de 0.5 kg se lanza con velocidad de 10 m/s. Calcula su energía cinética.</p>
+        <div class="input-row">
+          <label>Tu respuesta (J): <input type="number" class="ans" data-answer="25"></label>
+          <button class="btn check">Comprobar</button>
+          <button class="btn ghost reveal">Mostrar solución</button>
+        </div>
+        <div class="solution">Solución: \(E_k = \tfrac12 m v^2 = 0.5\cdot0.5\cdot10^2 = 25\;J.\)</div>
+      </div>
+
+      <div class="problem">
+        <h4>Problema 3</h4>
+        <p>Se aplica una fuerza de 500 N a un objeto y se desplaza 3 m. ¿Qué trabajo se realizó?</p>
+        <div class="input-row">
+          <label>Tu respuesta (J): <input type="number" class="ans" data-answer="1500"></label>
+          <button class="btn check">Comprobar</button>
+          <button class="btn ghost reveal">Mostrar solución</button>
+        </div>
+        <div class="solution">Solución: W = F·d = 500·3 = 1500 J.</div>
+      </div>
+
+    </section>
+
+    <section id="recursos" class="card">
+      <h2>Recursos y consejos</h2>
+      <ul>
+        <li>Siempre anota las unidades desde el inicio y conviértelas al SI si es necesario.</li>
+        <li>Cuando despejes una variable, realiza los pasos algebraicos antes de sustituir números.</li>
+        <li>Comprueba dimensionalmente tu resultado (p. ej. N = kg·m/s²).</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer id="footer" class="footer">
+    <div class="footer-content">
+      <div class="footer-left">
+        <h2>BioScience 🌿</h2>
+        <p>Explora, aprende y maravíllate con la biología de la vida 🌞🌱</p>
+        <p class="quote">"La fotosíntesis es el arte más antiguo del planeta." 🌍</p>
+        <p class="quote">"Cada hoja es una fábrica de oxígeno." 🍃</p>
+      </div>
+      <div class="footer-right">
+        <h3>Síguenos</h3>
+        <div class="social-icons">
+          <a href="https://www.facebook.com/" target="_blank" class="facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/" target="_blank" class="instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://twitter.com/" target="_blank" class="twitter"><i class="fa-brands fa-twitter"></i></a>
+          <a href="https://www.youtube.com/" target="_blank" class="youtube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="https://www.tiktok.com/" target="_blank" class="tiktok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 BioScience | Aprende y florece 🌿✨</p>
+    </div>
+  </footer>
+
+  <script src="js/ecuaciones.js" defer></script>
+</body>
+</html>
